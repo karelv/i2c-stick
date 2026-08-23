@@ -514,7 +514,7 @@ def task_arduino_upload():
                             filtered_ports.append(p)
                 if len(filtered_ports) <= 0:
                     return "echo no compatible comport found"
-                port = filtered_ports[0].name
+                port = filtered_ports[0].device
 
             if method == 'arduino-cli':
                 output = subprocess.check_output("{} board list --fqbn {}".format(ARDUINO_CLI, board_cfg['fqbn']),
