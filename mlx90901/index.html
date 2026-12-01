@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#00354B">
+  <title>MLX90901 · Melexis IO</title>
+  <link rel="icon" href="../img/m-blue.svg" type="image/svg+xml">
+  <link rel="icon" href="../img/m-green.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../css/mio.css">
+  <script type="module" src="../js/mio.js"></script>
+</head>
+<body>
+  <header data-mio-bar></header>
+  <main data-mio-page="./page.js">
+    <nav class="mio-crumbs" aria-label="Breadcrumb"><a href="../">All products</a></nav>
+    <h1>MLX90901</h1>
+    <div class="mio-stack">
+      <section class="mio-card" aria-labelledby="h-comm">
+        <h2 id="h-comm">Communication</h2>
+        <button type="button" class="mio-btn-primary" data-mio-ping>Check communication</button>
+        <div data-mio-ping-out></div>
+      </section>
+      <mio-scpi-console></mio-scpi-console>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "about": "Product pages of the Melexis IO site (docs/mio-site-plan.md \u00a75.5). path is relative to this file.",
+  "products": [
+    {
+      "id": "mlx90901",
+      "name": "MLX90901",
+      "desc": "Check communication with the board and send SCPI commands.",
+      "path": "mlx90901/",
+      "boards": [
+        "MIO1"
+      ],
+      "needs": [
+        "SPI"
+      ]
+    }
+  ]
+}
