@@ -4,12 +4,12 @@
 # .github/workflows/mio-pages.yml, in a commit with [skip ci] (otherwise that push starts site-pages.yml).
 #
 # The I2C Stick site is the release zip of `tag`, byte for byte: nothing is rebuilt. With `with_mio`, the branch
-# mio-pages (one orphan commit, force-pushed by the GitLab job github-pages) is added as mio/. The check step proves
+# mio-pages (one orphan commit, force-pushed by github/publish_mio.py in the mio repo) is added as mio/. The check step proves
 # that every zip file is deployed unchanged and that mio/ only adds files. with_mio=false deploys the zip alone: the
 # rollback.
 #
-# Started only by workflow_dispatch on main (the github-pages environment lets main deploy). The GitLab job
-# dispatches it after pushing mio-pages; it can also be run by hand from the Actions tab.
+# Started only by workflow_dispatch on main (the github-pages environment lets main deploy). publish_mio.py starts
+# it after pushing mio-pages; it can also be run by hand from the Actions tab (with_mio=false: the rollback).
 name: mio-pages
 
 on:
@@ -83,7 +83,7 @@ jobs:
           [ ! -e dist/mio ] || { echo "::error::the zip already has mio/: /mio would replace files"; exit 1; }
           cp -a mio-src dist/mio
           [ -f dist/mio/index.html ] || { echo "::error::mio-pages has no index.html"; exit 1; }
-          # Nothing 905xx outside melexis/i2c-stick (plan D1). The GitLab job never pushes it; this stops a deploy.
+          # Nothing 905xx outside melexis/i2c-stick (plan D1). publish_mio.py never pushes it; this stops a deploy.
           if [ "$REPO" != melexis/i2c-stick ] && grep -rlaiE '905([0-9]{2}|xx)' dist/mio; then
             echo "::error::905xx content on $REPO"; exit 1
           fi
